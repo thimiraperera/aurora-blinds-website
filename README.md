@@ -22,6 +22,8 @@ Edit the values under **Colors, sizes and spacing** in `assets/css/global.css`. 
 
 Animation speeds are in the same place. The blocks that fade in while scrolling are listed at the top of `assets/js/site.js`.
 
+Page sections stop at 1920px. Add the class `full-width` to a section to use the full screen.
+
 ## Good to know
 
 - The header and footer are repeated in each page. When you change one, use find and replace in all files.

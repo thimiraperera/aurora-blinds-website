@@ -557,10 +557,13 @@
   text-align: right;
 }
 
+/* Photos stop growing on screens wider than 1920px */
 .hero-slider {
-  --slide-width: 66%;
+  --slide-width: min(66%, var(--page-width) * 0.66);
 
   position: relative;
+  width: 100%;
+  max-height: calc(var(--page-width) / 2.6);
   aspect-ratio: 2.6;
   overflow: hidden;
 }
@@ -1048,18 +1051,24 @@
 .question {
   margin-bottom: 12px;
   background-color: var(--color-cream-light);
-  interpolate-size: allow-keywords;
 }
 
-/* Answers slide open (browsers without support open them at once) */
+/* Answers slide open and closed (older browsers show them at once) */
 .question::details-content {
-  height: 0;
-  overflow: hidden;
-  transition: height var(--time-fast) var(--ease-smooth), content-visibility var(--time-fast) allow-discrete;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--time-medium) ease-in-out, opacity var(--time-medium) ease-in-out, content-visibility var(--time-medium) allow-discrete;
 }
 
 .question[open]::details-content {
-  height: auto;
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.question-answer {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .question summary {
@@ -1078,7 +1087,7 @@
 }
 
 .question summary .icon {
-  transition: transform var(--time-fast);
+  transition: transform var(--time-medium) ease-in-out;
 }
 
 .question[open] summary .icon {

@@ -210,9 +210,16 @@ function setupCounters() {
 }
 
 
+// Keep the year in the footer up to date
+function updateYear() {
+  document.querySelector(".current-year").textContent = new Date().getFullYear();
+}
+
+
 setupMenu();
 markCurrentPage();
 setupSearch();
 setupBackToTop();
 setupFadeIn();
 setupCounters();
+updateYear();

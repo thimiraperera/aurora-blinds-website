@@ -128,6 +128,7 @@
 
   /* Animation speed */
   --time-fast: 0.3s;
+  --time-medium: 0.5s;
   --time-slow: 0.8s;
   --ease-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -247,10 +248,19 @@ button {
 
 /* ---------- 4. Layout ---------- */
 
-/* Page content: never wider than 1920px (header and footer colors use the full screen) */
+/* Page content: a center column, never wider than 1920px */
 .page {
-  max-width: var(--page-width);
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(100%, var(--page-width)) minmax(0, 1fr);
+}
+
+.page > * {
+  grid-column: 2;
+}
+
+/* Add this class to a section to use the full screen width */
+.page > .full-width {
+  grid-column: 1 / -1;
 }
 
 /* Text content: 90% of the page */

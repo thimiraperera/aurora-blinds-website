@@ -513,6 +513,10 @@
   margin-bottom: 24px;
 }
 
+.contact-banner-content .button {
+  border-color: var(--color-white);
+}
+
 /* Rounded version used inside pages */
 .contact-banner-rounded {
   width: var(--container-width);

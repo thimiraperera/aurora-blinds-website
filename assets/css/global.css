@@ -247,7 +247,7 @@ button {
 
 /* ---------- 4. Layout ---------- */
 
-/* Full page: never wider than 1920px */
+/* Page content: never wider than 1920px (header and footer colors use the full screen) */
 .page {
   max-width: var(--page-width);
   margin: 0 auto;
@@ -256,6 +256,7 @@ button {
 /* Text content: 90% of the page */
 .container {
   width: var(--container-width);
+  max-width: calc(var(--page-width) * 0.9);
   margin: 0 auto;
 }
 

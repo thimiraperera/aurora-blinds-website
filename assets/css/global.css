@@ -1,0 +1,454 @@
+/* ==========================================================
+   GLOBAL STYLES
+   1. Fonts
+   2. Colors, sizes and spacing (change them here only)
+   3. Main tag styles
+   4. Layout
+   5. Buttons
+   6. Small helpers
+   7. Responsive modes
+   ========================================================== */
+
+
+/* ---------- 1. Fonts ---------- */
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/poppins-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Italiana";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/italiana-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/lato-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lato";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/lato-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Arizonia";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/arizonia-400.woff2") format("woff2");
+}
+
+
+/* ---------- 2. Colors, sizes and spacing ---------- */
+
+:root {
+  /* Main colors */
+  --color-cream: #f2f1ed;
+  --color-white: #ffffff;
+  --color-charcoal: #2d2d2d;
+  --color-gray: #545454;
+  --color-olive: #6e7066;
+  --color-taupe: #cac3bf;
+  --color-maroon: #7d4649;
+
+  /* Shades mixed from the main colors */
+  --color-border: color-mix(in srgb, var(--color-gray) 20%, var(--color-white));
+  --color-cream-light: color-mix(in srgb, var(--color-cream) 45%, var(--color-white));
+  --color-olive-dark: color-mix(in srgb, var(--color-olive) 80%, var(--color-charcoal));
+  --color-shadow: color-mix(in srgb, var(--color-charcoal) 18%, transparent);
+  --color-overlay: color-mix(in srgb, var(--color-charcoal) 32%, transparent);
+
+  /* Fonts */
+  --font-text: "Poppins", Arial, sans-serif;
+  --font-heading: "Italiana", Georgia, serif;
+  --font-guide: "Lato", Arial, sans-serif;
+  --font-script: "Arizonia", cursive;
+
+  /* Text sizes (desktop) */
+  --text-size: 18px;
+  --text-small: 16px;
+  --h1-size: 62px;
+  --h2-size: 44px;
+  --h3-size: 30px;
+  --h4-size: 26px;
+  --h5-size: 22px;
+  --h6-size: 18px;
+
+  /* Layout */
+  --page-width: 1920px;
+  --container-width: 90%;
+  --section-space: 90px;
+  --grid-gap: 30px;
+
+  /* Shapes */
+  --radius-small: 6px;
+  --radius-medium: 20px;
+  --radius-large: 50px;
+  --shadow-soft: 0 0 20px var(--color-shadow);
+  --shadow-card: 5px 5px 15px var(--color-shadow);
+}
+
+
+/* ---------- 3. Main tag styles ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 160px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-text);
+  font-size: var(--text-size);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 20px;
+  color: var(--color-charcoal);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+h1 { font-size: var(--h1-size); }
+h2 { font-size: var(--h2-size); }
+h3 { font-size: var(--h3-size); font-weight: 500; }
+h4 { font-size: var(--h4-size); font-weight: 500; }
+h5 { font-size: var(--h5-size); font-weight: 500; }
+h6 { font-size: var(--h6-size); font-weight: 500; }
+
+p {
+  margin: 0 0 16px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+ul,
+ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+iframe {
+  width: 100%;
+  border: 0;
+}
+
+figure {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-olive);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 4. Layout ---------- */
+
+/* Full page: never wider than 1920px */
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+
+/* Text content: 90% of the page */
+.container {
+  width: var(--container-width);
+  margin: 0 auto;
+}
+
+.section {
+  padding: var(--section-space) 0;
+}
+
+.section-title {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.section-intro {
+  max-width: 900px;
+  margin: -20px auto 40px;
+  text-align: center;
+}
+
+
+/* ---------- 5. Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border: 2px solid var(--color-gray);
+  border-radius: 60px;
+  background-color: var(--color-gray);
+  color: var(--color-white);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.button:hover {
+  border-color: var(--color-charcoal);
+  background-color: var(--color-charcoal);
+}
+
+.button-olive {
+  border-color: var(--color-olive);
+  border-radius: 10px;
+  background-color: var(--color-olive);
+}
+
+.button-olive:hover {
+  border-color: var(--color-olive-dark);
+  background-color: var(--color-olive-dark);
+}
+
+.button-light {
+  padding: 6px 12px;
+  border-color: var(--color-cream);
+  border-radius: var(--radius-small);
+  background-color: var(--color-cream);
+  color: var(--color-olive-dark);
+  font-size: var(--text-small);
+}
+
+.button-light:hover {
+  border-color: var(--color-olive);
+  background-color: var(--color-olive);
+  color: var(--color-white);
+}
+
+
+/* ---------- 6. Small helpers ---------- */
+
+.icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.text-olive {
+  color: var(--color-olive);
+}
+
+/* Hidden on screen, but read by screen readers */
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 20px;
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* Fade in while scrolling (JavaScript adds these classes) */
+.fade-ready {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+.fade-ready.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ---------- 7. Responsive modes ---------- */
+
+/* Desktop: 1367px and up */
+@media (min-width: 1367px) {
+  :root {
+    --section-space: 90px;
+  }
+}
+
+/* Laptop: 1366px to 1025px */
+@media (max-width: 1366px) and (min-width: 1025px) {
+  :root {
+    --text-size: 17px;
+    --text-small: 15px;
+    --h1-size: 52px;
+    --h2-size: 40px;
+    --h3-size: 26px;
+    --h4-size: 24px;
+    --h5-size: 20px;
+    --section-space: 70px;
+    --grid-gap: 24px;
+  }
+
+  html {
+    scroll-padding-top: 140px;
+  }
+}
+
+/* Tablet: 1024px to 768px */
+@media (max-width: 1024px) and (min-width: 768px) {
+  :root {
+    --text-size: 16px;
+    --text-small: 15px;
+    --h1-size: 44px;
+    --h2-size: 34px;
+    --h3-size: 24px;
+    --h4-size: 22px;
+    --h5-size: 19px;
+    --h6-size: 17px;
+    --section-space: 60px;
+    --grid-gap: 24px;
+    --radius-large: 36px;
+  }
+
+  html {
+    scroll-padding-top: 130px;
+  }
+}
+
+/* Mobile: 767px and below */
+@media (max-width: 767px) {
+  :root {
+    --text-size: 16px;
+    --text-small: 14px;
+    --h1-size: 38px;
+    --h2-size: 30px;
+    --h3-size: 23px;
+    --h4-size: 21px;
+    --h5-size: 18px;
+    --h6-size: 16px;
+    --section-space: 48px;
+    --grid-gap: 20px;
+    --radius-large: 28px;
+  }
+
+  html {
+    scroll-padding-top: 120px;
+  }
+
+  .section-title {
+    margin-bottom: 28px;
+  }
+
+  .section-intro {
+    margin: -10px auto 28px;
+  }
+}

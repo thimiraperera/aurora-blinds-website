@@ -928,7 +928,6 @@
 
 .testimonial-track {
   display: flex;
-  align-items: flex-start;
   gap: var(--grid-gap);
   padding: 4px 4px 20px;
   overflow-x: auto;
@@ -936,8 +935,11 @@
   scrollbar-width: none;
 }
 
+/* Cards share the same height, with the person at the bottom */
 .testimonial-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   flex: 0 0 calc((100% - (var(--cards-visible) - 1) * var(--grid-gap)) / var(--cards-visible));
   margin: 0;
   padding: 24px;
@@ -969,7 +971,8 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: 24px;
+  margin-top: auto;
+  padding-top: 8px;
   color: var(--color-olive);
   font-weight: 600;
 }
@@ -1008,8 +1011,6 @@
 
 /* Rounded cards with a centered photo (About page) */
 .is-three .testimonial-card {
-  display: flex;
-  flex-direction: column;
   align-items: center;
   border: 3px solid var(--color-taupe);
   border-radius: var(--radius-large);
@@ -1022,6 +1023,7 @@
   flex-direction: column;
   gap: 14px;
   margin: 0 0 16px;
+  padding: 0;
   color: var(--color-charcoal);
 }
 

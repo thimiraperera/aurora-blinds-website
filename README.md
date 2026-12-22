@@ -31,10 +31,10 @@ Animation speeds are in the same place. The blocks that fade in while scrolling 
 ## Run on your computer
 
 ```
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://127.0.0.1:8000`. Only your own computer can open this address.
 
 ## Credits
 

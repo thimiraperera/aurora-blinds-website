@@ -76,6 +76,19 @@ function setupMenu() {
   document.addEventListener("click", (event) => {
     if (!event.target.closest(".site-header")) closeMenus();
   });
+
+  // Close a submenu when the Tab key moves out of it
+  document.addEventListener("keyup", (event) => {
+    if (event.key !== "Tab") return;
+    menu.querySelectorAll(".menu-item.is-open").forEach((item) => {
+      if (item.contains(document.activeElement)) return;
+      item.classList.remove("is-open");
+      item.querySelector(".submenu-button").setAttribute("aria-expanded", false);
+    });
+  });
+
+  // Some browsers keep the page as it was, so the Back button would show an open menu
+  window.addEventListener("pagehide", closeMenus);
 }
 
 

@@ -20,6 +20,8 @@ Each page is an `index.html` inside a folder with the same path as the original 
 
 Edit the values under **Colors, sizes and spacing** in `assets/css/global.css`. Every block uses them.
 
+Animation speeds are in the same place. The blocks that fade in while scrolling are listed at the top of `assets/js/site.js`.
+
 ## Good to know
 
 - The header and footer are repeated in each page. When you change one, use find and replace in all files.

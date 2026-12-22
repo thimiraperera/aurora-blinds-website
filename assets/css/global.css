@@ -6,7 +6,8 @@
    4. Layout
    5. Buttons
    6. Small helpers
-   7. Responsive modes
+   7. Animations
+   8. Responsive modes
    ========================================================== */
 
 
@@ -93,7 +94,7 @@
   --color-cream-light: color-mix(in srgb, var(--color-cream) 45%, var(--color-white));
   --color-olive-dark: color-mix(in srgb, var(--color-olive) 80%, var(--color-charcoal));
   --color-shadow: color-mix(in srgb, var(--color-charcoal) 18%, transparent);
-  --color-overlay: color-mix(in srgb, var(--color-charcoal) 32%, transparent);
+  --color-overlay: color-mix(in srgb, var(--color-charcoal) 62%, transparent);
 
   /* Fonts */
   --font-text: "Poppins", Arial, sans-serif;
@@ -123,6 +124,12 @@
   --radius-large: 50px;
   --shadow-soft: 0 0 20px var(--color-shadow);
   --shadow-card: 5px 5px 15px var(--color-shadow);
+  --shadow-hover: 0 16px 34px var(--color-shadow);
+
+  /* Animation speed */
+  --time-fast: 0.3s;
+  --time-slow: 0.8s;
+  --ease-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 
@@ -189,7 +196,12 @@ strong {
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+a,
+button {
+  transition-duration: var(--time-fast);
+  transition-property: color, background-color, border-color, transform;
 }
 
 ul,
@@ -285,6 +297,14 @@ button {
   background-color: var(--color-charcoal);
 }
 
+.button:active {
+  transform: scale(0.97);
+}
+
+.button .icon {
+  transition: transform var(--time-fast) var(--ease-smooth);
+}
+
 .button-olive {
   border-color: var(--color-olive);
   border-radius: 10px;
@@ -309,6 +329,10 @@ button {
   border-color: var(--color-olive);
   background-color: var(--color-olive);
   color: var(--color-white);
+}
+
+.button-light:hover .icon {
+  transform: translateX(4px);
 }
 
 
@@ -349,18 +373,45 @@ button {
   top: 10px;
 }
 
+
+/* ---------- 7. Animations ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes zoom-out {
+  from { transform: scale(1.08); }
+}
+
 /* Fade in while scrolling (JavaScript adds these classes) */
 .fade-ready {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s, transform 0.8s;
 }
 
 .fade-ready.is-visible {
   opacity: 1;
-  transform: none;
+  animation: fade-up var(--time-slow) var(--ease-smooth) backwards;
 }
 
+/* Printed pages show every block */
+@media print {
+  .fade-ready {
+    opacity: 1;
+  }
+}
+
+/* Soft change from one page to the next */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* No animations for visitors who asked for less motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -368,14 +419,15 @@ button {
 
   *,
   *::before,
-  *::after {
+  *::after,
+  *::backdrop {
     transition: none !important;
     animation: none !important;
   }
 }
 
 
-/* ---------- 7. Responsive modes ---------- */
+/* ---------- 8. Responsive modes ---------- */
 
 /* Desktop: 1367px and up */
 @media (min-width: 1367px) {

@@ -1,7 +1,6 @@
-/* Hero slider and testimonial slider */
+/* Hero slider and testimonial slider (site.js must load first) */
 
 const slideTime = 5000;
-const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Move the slider automatically, and pause while people use it
 function autoPlay(slider, showNext) {
@@ -13,6 +12,7 @@ function autoPlay(slider, showNext) {
 
   slider.addEventListener("mouseenter", pause);
   slider.addEventListener("mouseleave", play);
+  slider.addEventListener("touchstart", pause, { passive: true });
   slider.addEventListener("focusin", pause);
   slider.addEventListener("focusout", play);
 
@@ -40,6 +40,9 @@ function setupHeroSlider(slider) {
   function placePhotos() {
     photos.forEach((photo, index) => {
       const position = ((index - current + 2 + total) % total) - 2;
+      const oldPosition = Number(photo.style.getPropertyValue("--slide-position"));
+      // A photo that goes to the other end jumps there, so it does not fly across
+      photo.classList.toggle("is-jumping", Math.abs(position - oldPosition) > 1);
       photo.style.setProperty("--slide-position", position);
     });
   }

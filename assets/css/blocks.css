@@ -15,6 +15,7 @@
   top: 0;
   z-index: 100;
   background-color: var(--color-cream);
+  view-transition-name: site-header;
 }
 
 .top-bar {
@@ -98,13 +99,31 @@
   position: relative;
   display: flex;
   align-items: center;
-  border-bottom: 4px solid transparent;
+  padding-bottom: 4px;
+  transition: color var(--time-fast);
+}
+
+/* Line that grows under the menu item */
+.menu-item::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-olive);
+  content: "";
+  transform: scaleX(0);
+  transition: transform var(--time-fast) var(--ease-smooth);
 }
 
 .menu-item:hover,
 .menu-item.is-active {
-  border-bottom-color: var(--color-olive);
-  color: var(--color-olive);
+  color: var(--color-olive-dark);
+}
+
+.menu-item:hover::after,
+.menu-item.is-active::after {
+  transform: none;
 }
 
 .menu-link {
@@ -134,7 +153,8 @@
   color: var(--color-charcoal);
   font-size: var(--text-small);
   opacity: 0;
-  transition: opacity 0.2s, visibility 0.2s;
+  transform: translateY(10px);
+  transition: opacity var(--time-fast), visibility var(--time-fast), transform var(--time-fast) var(--ease-smooth);
 }
 
 .submenu li {
@@ -165,6 +185,51 @@
 .submenu li:focus-within > .submenu {
   visibility: visible;
   opacity: 1;
+  transform: none;
+}
+
+
+/* ---------- Popups (search box and photo viewer) ---------- */
+
+.search-box,
+.photo-viewer,
+.search-box::backdrop,
+.photo-viewer::backdrop {
+  opacity: 0;
+  transition: opacity var(--time-fast), transform var(--time-fast) var(--ease-smooth), display var(--time-fast) allow-discrete, overlay var(--time-fast) allow-discrete;
+}
+
+.search-box,
+.photo-viewer {
+  transform: translateY(24px);
+}
+
+.search-box::backdrop,
+.photo-viewer::backdrop {
+  background-color: color-mix(in srgb, var(--color-charcoal) 85%, transparent);
+}
+
+.search-box[open],
+.photo-viewer[open],
+.search-box[open]::backdrop,
+.photo-viewer[open]::backdrop {
+  opacity: 1;
+  transform: none;
+}
+
+/* Where the opening animation starts */
+@starting-style {
+  .search-box[open],
+  .photo-viewer[open],
+  .search-box[open]::backdrop,
+  .photo-viewer[open]::backdrop {
+    opacity: 0;
+  }
+
+  .search-box[open],
+  .photo-viewer[open] {
+    transform: translateY(24px);
+  }
 }
 
 
@@ -178,11 +243,6 @@
   border-radius: var(--radius-medium);
   background-color: var(--color-white);
   color: var(--color-charcoal);
-}
-
-.search-box::backdrop,
-.photo-viewer::backdrop {
-  background-color: color-mix(in srgb, var(--color-charcoal) 85%, transparent);
 }
 
 .search-top {
@@ -330,12 +390,14 @@
   background-color: var(--color-white);
   color: var(--color-gray);
   opacity: 0;
-  transition: opacity 0.3s, visibility 0.3s;
+  transform: translateY(20px);
+  transition-property: opacity, visibility, transform, color, background-color;
 }
 
 .back-to-top.is-visible {
   visibility: visible;
   opacity: 1;
+  transform: none;
 }
 
 .back-to-top:hover {
@@ -362,6 +424,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: zoom-out 1.6s var(--ease-smooth);
 }
 
 .page-banner::after {
@@ -376,6 +439,7 @@
   z-index: 1;
   color: var(--color-white);
   text-shadow: 2px 2px 4px var(--color-charcoal);
+  animation: fade-up var(--time-slow) var(--ease-smooth);
 }
 
 .page-banner-title {
@@ -472,6 +536,10 @@
   margin: 0;
 }
 
+.hero-text > * {
+  animation: fade-up var(--time-slow) var(--ease-smooth);
+}
+
 .hero-text h1 {
   line-height: 1.05;
 }
@@ -504,7 +572,11 @@
   height: 100%;
   object-fit: cover;
   transform: translateX(calc(-50% + var(--slide-position) * (100% + 24px)));
-  transition: transform 0.8s ease;
+  transition: transform var(--time-slow) var(--ease-smooth);
+}
+
+.hero-slide.is-jumping {
+  transition: none;
 }
 
 .hero-slide:nth-child(1) { --slide-position: 0; }
@@ -521,7 +593,6 @@
   background-color: color-mix(in srgb, var(--color-white) 85%, transparent);
   color: var(--color-charcoal);
   font-size: 20px;
-  transition: background-color 0.3s, color 0.3s;
 }
 
 .slider-button:hover {
@@ -593,6 +664,44 @@
   margin: 0 auto;
 }
 
+/* Cards rise a little under the mouse */
+.product-card,
+.post-card,
+.info-card,
+.contact-card {
+  transition-duration: var(--time-fast);
+  transition-property: transform, box-shadow, background-color, border-color;
+  transition-timing-function: var(--ease-smooth);
+}
+
+.product-card:hover,
+.post-card:hover,
+.info-card:hover,
+.contact-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-6px);
+}
+
+/* Photos in cards and grids zoom in slowly */
+.product-card-image,
+.post-card-image,
+.gallery-photo {
+  display: block;
+  overflow: hidden;
+}
+
+.product-card-image img,
+.post-card-image img,
+.gallery-photo img {
+  transition: transform var(--time-slow) var(--ease-smooth), filter var(--time-slow);
+}
+
+.product-card:hover .product-card-image img,
+.post-card:hover .post-card-image img,
+.gallery-photo:hover img {
+  transform: scale(1.05);
+}
+
 .product-card {
   display: flex;
   flex-direction: column;
@@ -606,7 +715,6 @@
   height: 350px;
   object-fit: cover;
   filter: brightness(0.85);
-  transition: filter 0.5s;
 }
 
 .product-card:hover .product-card-image img {
@@ -772,19 +880,10 @@
   gap: var(--grid-gap);
 }
 
-.gallery-photo {
-  overflow: hidden;
-}
-
 .gallery-photo img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  transition: transform 0.5s;
-}
-
-.gallery-photo:hover img {
-  transform: scale(1.05);
 }
 
 /* Large photo popup */
@@ -943,6 +1042,18 @@
 .question {
   margin-bottom: 12px;
   background-color: var(--color-cream-light);
+  interpolate-size: allow-keywords;
+}
+
+/* Answers slide open (browsers without support open them at once) */
+.question::details-content {
+  height: 0;
+  overflow: hidden;
+  transition: height var(--time-fast) var(--ease-smooth), content-visibility var(--time-fast) allow-discrete;
+}
+
+.question[open]::details-content {
+  height: auto;
 }
 
 .question summary {
@@ -961,7 +1072,7 @@
 }
 
 .question summary .icon {
-  transition: transform 0.3s;
+  transition: transform var(--time-fast);
 }
 
 .question[open] summary .icon {
@@ -990,7 +1101,6 @@
   background-color: var(--color-cream);
   box-shadow: var(--shadow-card);
   text-align: center;
-  transition: border-color 0.3s;
 }
 
 .info-card:hover {
@@ -1052,7 +1162,6 @@
   background-color: var(--color-cream);
   box-shadow: var(--shadow-card);
   text-align: center;
-  transition: background-color 0.3s;
 }
 
 .contact-card:hover {
@@ -1696,15 +1805,27 @@
     left: 0;
     display: none;
     width: 100%;
-    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
     padding: 10px 5% 24px;
     overflow-y: auto;
     background-color: var(--color-cream);
     box-shadow: 0 20px 30px var(--color-shadow);
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity var(--time-fast), transform var(--time-fast) var(--ease-smooth), display var(--time-fast) allow-discrete;
   }
 
   .main-menu.is-open {
     display: block;
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .main-menu.is-open {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
   }
 
   .menu-list {
@@ -1714,7 +1835,12 @@
   .menu-item {
     flex-wrap: wrap;
     justify-content: space-between;
+    padding-bottom: 0;
     border-bottom: 1px solid var(--color-taupe);
+  }
+
+  .menu-item::after {
+    display: none;
   }
 
   .menu-link {
@@ -1729,6 +1855,10 @@
     font-size: 16px;
   }
 
+  .submenu-button .icon {
+    transition: transform var(--time-fast);
+  }
+
   .menu-item.is-open .submenu-button .icon {
     transform: rotate(180deg);
   }
@@ -1736,20 +1866,30 @@
   .submenu,
   .submenu .submenu {
     position: static;
-    visibility: visible;
+    visibility: inherit;
     width: 100%;
     padding-left: 16px;
     box-shadow: none;
     opacity: 1;
+    transform: none;
   }
 
+  /* Submenu slides open */
   .menu-item > .submenu {
-    display: none;
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    interpolate-size: allow-keywords;
+    transition: height var(--time-fast) var(--ease-smooth), visibility var(--time-fast);
   }
 
   .menu-item.is-open > .submenu {
-    display: block;
-    padding-bottom: 10px;
+    visibility: visible;
+    height: auto;
+  }
+
+  .menu-item > .submenu > li:last-child {
+    margin-bottom: 10px;
   }
 
   .submenu a {

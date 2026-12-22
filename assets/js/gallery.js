@@ -1,4 +1,4 @@
-/* Gallery: open photos in a large popup */
+/* Gallery: open photos in a large popup (site.js must load first) */
 
 const photoLinks = [...document.querySelectorAll(".gallery-photo")];
 const viewer = document.querySelector(".photo-viewer");
@@ -27,6 +27,11 @@ photoLinks.forEach((link, index) => {
 viewer.querySelector(".slider-previous").addEventListener("click", () => showPhoto(currentPhoto - 1));
 viewer.querySelector(".slider-next").addEventListener("click", () => showPhoto(currentPhoto + 1));
 viewer.querySelector(".photo-viewer-close").addEventListener("click", () => viewer.close());
+
+// Fade in each photo when it has loaded
+viewerImage.addEventListener("load", () => {
+  if (!lessMotion) viewerImage.animate({ opacity: [0, 1] }, 350);
+});
 
 // Arrow keys change the photo
 viewer.addEventListener("keydown", (event) => {

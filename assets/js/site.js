@@ -3,6 +3,18 @@
 // Website root folder, worked out from this file's address
 const siteRoot = new URL("../../", document.currentScript.src);
 
+// True when the visitor asked their device for less motion
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Blocks that fade in while scrolling
+const fadeBlocks = `
+  .section-title, .section-intro, .intro-title, .step, .product-card,
+  .photo-story-text, .project-photo, .gallery-photo, .testimonial-slider,
+  .question, .image-text > *, .info-card, .stats-grid > *, .contact-card,
+  .contact-form > *, .contact-banner-content, .post-card, .guide-step,
+  .guide-box, .guide-card
+`;
+
 // Pages shown in the search box
 const searchPages = [
   { title: "Home", path: "", words: "blinds calgary shades" },
@@ -42,14 +54,27 @@ function setupMenu() {
     });
   });
 
-  // Escape key closes everything
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
+  function closeMenus() {
     menu.classList.remove("is-open");
     menu.querySelectorAll(".is-open").forEach((item) => item.classList.remove("is-open"));
     document.querySelectorAll(".menu-button, .submenu-button").forEach((button) => {
       button.setAttribute("aria-expanded", false);
     });
+  }
+
+  // Close with the Escape key, and keep the keyboard position on a visible button
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const openItem = document.activeElement.closest(".menu-item.is-open");
+    const isMobileMenu = menu.classList.contains("is-open");
+    closeMenus();
+    if (isMobileMenu) menuButton.focus();
+    else if (openItem) openItem.querySelector(".submenu-button").focus();
+  });
+
+  // Close with a click outside the header
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".site-header")) closeMenus();
   });
 }
 
@@ -121,12 +146,12 @@ function setupBackToTop() {
 }
 
 
-// Run an action once, when an element appears on the screen
+// Run an action once, when an element appears on the screen.
+// Elements that appear together are numbered 0, 1, 2...
 function onFirstView(elements, action) {
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      action(entry.target);
+    entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+      action(entry.target, index);
       observer.unobserve(entry.target);
     });
   }, { rootMargin: "0px 0px -60px" });
@@ -135,16 +160,25 @@ function onFirstView(elements, action) {
 }
 
 
-// Fade in blocks marked with data-fade
+// Fade in blocks one after another. Blocks already on the screen stay as they are.
 function setupFadeIn() {
-  const blocks = document.querySelectorAll("[data-fade]");
+  if (lessMotion) return;
+
+  const blocks = [...document.querySelectorAll(fadeBlocks)].filter((block) => {
+    return block.getBoundingClientRect().top > window.innerHeight;
+  });
+
   blocks.forEach((block) => block.classList.add("fade-ready"));
-  onFirstView(blocks, (block) => block.classList.add("is-visible"));
+  onFirstView(blocks, (block, index) => {
+    block.style.animationDelay = `${index * 0.08}s`;
+    block.classList.add("is-visible");
+  });
 }
 
 
 // Count up the numbers marked with data-count
 function setupCounters() {
+  if (lessMotion) return;
   const duration = 1500;
 
   onFirstView(document.querySelectorAll("[data-count]"), (number) => {
@@ -153,7 +187,8 @@ function setupCounters() {
 
     function update(now) {
       const progress = Math.min((now - startTime) / duration, 1);
-      number.textContent = Math.round(target * progress);
+      const slowEnd = 1 - (1 - progress) ** 3;
+      number.textContent = Math.round(target * slowEnd);
       if (progress < 1) requestAnimationFrame(update);
     }
 
